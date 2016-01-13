@@ -3,7 +3,7 @@
 - [Profiles configuration](/lonelycode/tyk-identity-broker/wiki/How-to-configure-Tyk-Identity-Broker#the-profilesconf-file)
 - [Using Identity Providers](/lonelycode/tyk-identity-broker/wiki/Using-Identity-Providers)
     - [Social](/lonelycode/tyk-identity-broker/wiki/Social-Identity-Provider)
-        - [Authenticate a user for the portal using Google and a constraint](/Authenticate-a-user-for-the-dashboard-using-Google-and-a-constraint)
+        - [Authenticate a user for the portal using Google and a constraint](/lonelycode/tyk-identity-broker/wiki/Authenticate-a-user-for-the-dashboard-using-Google-and-a-constraint)
         - [Create an OAuth token (with redirect) for users logging into your webapp or iOS app via Google](/lonelycode/tyk-identity-broker/wiki/Create-an-OAuth-token-(with-redirect)-for-users-logging-into-your-web-app-or-iOS-app-via-Google)
     - [LDAP](/lonelycode/tyk-identity-broker/wiki/LDAP)
         - [Log into Tyk Dashboard using LDAP](/lonelycode/tyk-identity-broker/wiki/Log-into-Tyk-Dashboard-using-LDAP)
