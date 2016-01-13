@@ -36,3 +36,31 @@ An identity handler will perform a predefined set of actions once a provider has
 These are actions are all handled by the `tap.providers.TykIdentityHandler` module which wraps the Tyk Gateway, Dashboard and Admin APIs to grant access to a stack.
 
 Handlers are not limited to Tyk, a handler can be added quite easily by implementing the `TAProvider` so long as it implements this pattern and is registered it can handle any of the above actions for it's own target.
+
+### Requirements and dependencies
+
+TIB requires:
+
+- Tyk Gateway v1.9.1+
+- Tyk Dashboard v0.9.7.1+
+- Redis
+
+### Installation
+
+Extract the tarball and run the binary:
+
+```
+tar -xvzf tib-linux-amd64-v0.1.tar.gz
+cd tib-v0.1
+./tib
+```
+
+### Usage
+
+No command line arguments are needed, but if you are running TIB from another dir or during startup, you will need to set the absolute paths to the profile and config files
+
+	Usage of ./tyk-auth-proxy:
+	  -c=string
+	        Path to the config file (default "tib.conf")
+	  -p#=string
+	        Path to the profiles file (default "profiles.json")
