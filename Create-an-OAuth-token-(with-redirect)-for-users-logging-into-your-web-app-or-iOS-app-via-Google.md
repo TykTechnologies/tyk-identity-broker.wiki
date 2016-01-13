@@ -10,9 +10,9 @@ Assuming we have created an client ID and secret in Google Apps to grant us acce
 
 **Step 1 - Create an OAuth Client in Tyk Dashboard**
 
-TIB will use the OAuth credentials for GPlus to access and authenticate the user, it will then use another set of client credentials to make the request to Tyk to generate a token response and redirect the user, this means we need to creat an OAuth client in Tyk Dashboard before we can proceed.
+TIB will use the OAuth credentials for GPlus to access and authenticate the user, it will then use another set of client credentials to make the request to Tyk to generate a token response and redirect the user, this means we need to create an OAuth client in Tyk Dashboard before we can proceed.
 
-One quirk with the Tyk API is that requests for tokens go via the base APIs listen path (`{listen_path}/toauth/authorize`), so we will need to know the listen path and ID of this APi so TIB can make the correct API calls on your behalf.
+One quirk with the Tyk API is that requests for tokens go via the base APIs listen path (`{listen_path}/toauth/authorize`), so we will need to know the listen path and ID of this API so TIB can make the correct API calls on your behalf.
 
 
 ```
@@ -54,13 +54,13 @@ One quirk with the Tyk API is that requests for tokens go via the base APIs list
 
 There's a few new things here we need to take into account:
 
-- `API-LISTEN-PATH` - This is the listen apth of your API, TIB uses this to generate the OAuth token
-- `BASE-API-ID` - The base API ID for the listen path mentioned earlier, this forms the basic access grant for the token (this will be superceded by the `MatchedPolicyID`, but is required for token generation)
+- `API-LISTEN-PATH` - This is the listen path of your API, TIB uses this to generate the OAuth token
+- `BASE-API-ID` - The base API ID for the listen path mentioned earlier, this forms the basic access grant for the token (this will be superseded by the `MatchedPolicyID`, but is required for token generation)
 - `TYK-OAUTH-CLIENT-ID` - The client ID for this profile within Tyk Gateway
 - `TYK-OAUTH-CLIENT-SECRET` - The Client secret for this profile in Tyk Gateway
 - `RedirectURI: http://{APP-DOMAIN}:{PORT}/{AUTH-SUCCESS-PATH}` - The Redirect URL set for this profile in the Tyk Gateway
 - `ResponseType` - This can be `token` or `authorization_code`, the first will generate a token directly, the second will generate an auth code for follow up access. For SPWA and Mobile Apps it is recommended to just use `token`
 
-When TIB successfully authorises the user, and generates the token using the relevant OAuth credentials, it will redirect the user to the relevant redirect with their token or auth code as a fragment in the URl for the app to decode and use as needed.
+When TIB successfully authorises the user, and generates the token using the relevant OAuth credentials, it will redirect the user to the relevant redirect with their token or auth code as a fragment in the URL for the app to decode and use as needed.
 
 There is a simplified flow which does not require a corresponding OAuth client in Tyk Gateway, and can just generate a standard token with the same flow.
