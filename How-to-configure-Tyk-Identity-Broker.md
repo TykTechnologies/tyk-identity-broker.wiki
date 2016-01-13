@@ -52,7 +52,7 @@ Set this to `true` to turn on SSL for the server, this is *highly recommended*.
 
 #### `HttpServerOptions.CertFile`
 
-The path to the certifiate file for this server, required for SSL
+The path to the certificate file for this server, required for SSL
 
 #### `HttpServerOptions.KeyFile`
 
@@ -60,7 +60,7 @@ The path to the key file for this server, required for SSL
 
 #### `BackEnd`
 
-TIB is quite modular and different back-ends can be generated quite easily, out of the Box, TIb will store profile configurations in memory, which does not require any new configuration. 
+TIB is quite modular and different back-ends can be generated quite easily, out of the Box, TIB will store profile configurations in memory, which does not require any new configuration. 
 
 For Identity Handlers that provide token-based access, it is possible to enforce a "One token per provider, per user" policy, which keeps a cache of tokens assigned to identities in Redis, this is so that the broker can be scaled and share the cache across instances. 
 
@@ -84,7 +84,7 @@ If you are using Redis cluster, enable it here to enable the slots mode
 
 #### `BackEnd.MaxIdle`
 
-Max idel connections to redis
+Max idle connections to redis
 
 #### `BackEnd.MaxActive`
 
