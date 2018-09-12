@@ -14,7 +14,7 @@ The application configuration should be set up as standard. See [configuring Tyk
 
 # Brief overview
 
-This assumes you have a good understanding of the Tyk products already and just need guidance on the configuration.
+This assumes you have a good understanding of the Tyk products already and just need guidance on the Identity Broker configuration.
 
 ## Identity Broker profile
 
