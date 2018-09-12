@@ -28,7 +28,8 @@ One quirk with the Tyk API is that requests for tokens go via the base APIs list
 			"ClientId": "{TYK-OAUTH-CLIENT-ID}",
 			"RedirectURI": "http://{APP-DOMAIN}:{PORT}/{AUTH-SUCCESS-PATH}",
 			"ResponseType": "token",
-			"Secret": "{TYK-OAUTH-CLIENT-SECRET}"
+			"Secret": "{TYK-OAUTH-CLIENT-SECRET}",
+			"NoRedirect": false
 		}
 	},
 	"MatchedPolicyID": "567a86f630c55e3256000003",
