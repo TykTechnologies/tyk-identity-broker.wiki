@@ -12,7 +12,96 @@ For this example I am using:
 
 The application configuration should be set up as standard. See [configuring Tyk Identity Broker](/TykTechnologies/tyk-identity-broker/wiki/How-to-configure-Tyk-Identity-Broker).
 
-# Process
+# Brief overview
+
+This assumes you have a good understanding of the Tyk products already and just need guidance on the configuration.
+
+## Identity Broker profile
+
+    {
+        "ActionType": "GenerateOAuthTokenForClient",
+        "ID": "1",
+        "IdentityHandlerConfig": {
+            "DashboardCredential": "<DASHBOARD_USER_API_KEY>",
+            "DisableOneTokenPerAPI": false,
+            "OAuth": {
+                "APIListenPath": "<API_LISTEN_PATH>",
+                "BaseAPIID": "<API_ID>",
+                "ClientId": "<OAUTH_CLIENT_ID>",
+                "RedirectURI": "<OAUTH_CLIENT_REDIRECT_URI>",
+                "ResponseType": "token",
+                "Secret": "<OAUTH_CLIENT_SECRET>",
+                "NoRedirect": false
+            }
+        },
+        "MatchedPolicyID": "<POLICY_ID>",
+        "OrgID": "<ORGANISATION_ID>",
+        "ProviderConfig": {
+            "CallbackBaseURL": "<IDENTITY_BROKER_HOST>",
+            "FailureRedirect": "<DASHBOARD_HOST>",
+            "UseProviders": [{
+                "Key": "<GITHUB_APPLICATION_CLIENT_ID>",
+                "Name": "github",
+                "Secret": "<GITHUB_APPLICATOIN_CLIENT_SECRET>"
+            }]
+        },
+        "ProviderName": "SocialProvider",
+        "ReturnURL": "",
+        "Type": "redirect"
+    }
+
+* `ID`: Profile Id which will be used when accessing the Identity Broker endpoint. Must be unique in `profiles.json`.
+* `IdentityHandlerConfig.DashboardCredential`: **Tyk Dashboard API Access Credentials** of the Dashboard user. Must be in the same Organisation as the API referenced by `IdentityHandlerConfig.OAuth.BaseAPIID`.
+* `IdentityHandlerConfig.OAuth.APIListenPath`: **Listen path** of the OAuth API.
+* `IdentityHandlerConfig.OAuth.BaseAPIID`: **Id** of the OAuth API.
+* `IdentityHandlerConfig.OAuth.ClientId`: **Client Id** of the OAuth client for the OAuth API.
+* `IdentityHandlerConfig.OAuth.RedirectURI`: **Redirect URI** of the OAuth client for the OAuth API. This should be the URL of the web application which wants to use Identity Broker. It will receive the API token at this URL.
+* `IdentityHandlerConfig.OAuth.Secret`: **Secret** of the OAuth client for the OAuth API.
+* `MatchedPolicyID`: **Policy Id** of the policy which grants access to the OAuth API.
+* `OrgID`: **Organisation Id** of the user referenced by `IdentityHandlerConfig.DashboardCredential`.
+* `ProviderConfig.CallbackBaseURL`: Publicly accessible URL of the Identity Broker. Remember to include the port number e.g. `http://my-identity-broker:3010`.
+* `ProviderConfig.FailureRedirect`: Publicly accessible URL of the Dashboard.
+* `ProviderConfig.UseProviders.Key`: **Client ID** of the Github OAuth application.
+* `ProviderConfig.UseProviders.Secret`: **Client Secret** of the Github OAuth application.
+
+Note that you will have to create the Github OAuth application before you can fully complete the Identity Broker profile.
+
+## Github OAuth application
+
+Create an OAuth application in Github. 
+
+* Set `Authorization callback URL` to the publicly accessible Identity Broker callback URL. This will have the same hostname as the profile `ProviderConfig.CallbackBaseURL` but will also include the callback path which includes the profile `ID` and `ProviderConfig.UseProviders.Name` e.g. `http://my-identity-broker:3010/auth/1/github/callback`.
+
+The **Client Id** and **Client Secret** are needed in the Identity Broker profile.
+
+* Set `ProviderConfig.UseProviders.Key` to the **Client Id**.
+* Set `ProviderConfig.UseProviders.Secret` to the **Client Secret**.
+
+## Test the solution
+
+**Note:** Make sure you have restarted the Identity Broker before testing the solution. This will allow it to reload the profile configuration.
+
+When your web application wants to authenticate a user against the API, it should redirect the user to:
+
+`<IDENTITY_BROKER_HOST>/auth/<PROFILE_ID>/<PROVIDER_NAME>` e.g. `http://my-identity-broker:3010/auth/1/github`.
+
+* `http://my-identity-broker:3010`: Publicly accessible URL for the Identity Broker, as defined in the profile `ProviderConfig.CallbackBaseURL`.
+* `auth`: Endpoint for Identity Broker authentication API calls.
+* `1`: `ID` of the Identity Broker profile.
+* `github`: `ProviderConfig.UseProviders.Name` of the Identity Broker profile.
+
+Redirecting the browser to this URL will trigger Identity Broker to redirect to Github where the user is presented with the Github OAuth application sign in page. When the user successfully authenticates with Github they are redirected to the URL defined by the profile `IdentityHandlerConfig.OAuth.RedirectURI`, which the Identity Broker will append with the token data:
+
+`http://my-web-application/#access_token=5b8e119821702e000196c3dbe53e1f88fdd24619b4558e13087e3bd1&expires_in=3600&token_type=bearer`
+
+* `access_token`: Token which can be used to access the API.
+* `expires_in`: Time which the token is valid for, from the time of issue.
+* `token_type`: Type of token.
+
+Tyk will also store metadata accumulated during the OAuth flow. This is accessible by inspecting the token directly via the Tyk APIs.
+
+
+# Full Process (TBC...)
 
 ## Create an OAuth 2.0 API in the Dashboard
 
