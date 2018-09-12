@@ -18,6 +18,8 @@ This assumes you have a good understanding of the Tyk products already and just 
 
 ## Identity Broker profile
 
+The profile configures how the Identity Provider will process authentication requests.
+
     {
         "ActionType": "GenerateOAuthTokenForClient",
         "ID": "1",
