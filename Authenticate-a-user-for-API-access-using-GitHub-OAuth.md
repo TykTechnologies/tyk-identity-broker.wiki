@@ -12,7 +12,7 @@ For this example we are using:
 
 The application configuration should be set up as standard. See [configuring Tyk Identity Broker](/TykTechnologies/tyk-identity-broker/wiki/How-to-configure-Tyk-Identity-Broker).
 
-# Brief overview
+# Solution
 
 This assumes you have a good understanding of the Tyk products already and just need guidance on the Identity Broker profile configuration.
 
