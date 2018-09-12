@@ -1,8 +1,8 @@
-This example shows how to use the Tyk Gateway and Identity Broker to allow users to access an API using their Github credentials. This uses an OAuth 2.0 flow, so you could swap out Github for other OAuth 2.0 providers.
+This example shows how to use the Tyk Gateway and Identity Broker to allow users to access an API using their GitHub credentials. This uses an OAuth 2.0 flow, so you could swap out GitHub for other OAuth 2.0 providers.
 
 # Prerequisites
 
-For this example I am using:
+For this example we are using:
 
 * Gateway 1.6.1
 * Dashboard 2.6.1
@@ -61,14 +61,14 @@ This assumes you have a good understanding of the Tyk products already and just 
 * `OrgID`: **Organisation Id** of the user referenced by `IdentityHandlerConfig.DashboardCredential`.
 * `ProviderConfig.CallbackBaseURL`: Publicly accessible URL of the Identity Broker. Remember to include the port number e.g. `http://my-identity-broker:3010`.
 * `ProviderConfig.FailureRedirect`: Publicly accessible URL of the Dashboard.
-* `ProviderConfig.UseProviders.Key`: **Client ID** of the Github OAuth application.
-* `ProviderConfig.UseProviders.Secret`: **Client Secret** of the Github OAuth application.
+* `ProviderConfig.UseProviders.Key`: **Client ID** of the GitHub OAuth application.
+* `ProviderConfig.UseProviders.Secret`: **Client Secret** of the GitHub OAuth application.
 
-Note that you will have to create the Github OAuth application before you can fully complete the Identity Broker profile.
+Note that you will have to create the GitHub OAuth application before you can fully complete the Identity Broker profile.
 
-## Github OAuth application
+## GitHub OAuth application
 
-Create an OAuth application in Github. 
+Create an OAuth application in GitHub. 
 
 * Set `Authorization callback URL` to the publicly accessible Identity Broker callback URL. This will have the same hostname as the profile `ProviderConfig.CallbackBaseURL` but will also include the callback path which includes the profile `ID` and `ProviderConfig.UseProviders.Name` e.g. `http://my-identity-broker:3010/auth/1/github/callback`.
 
@@ -90,7 +90,7 @@ When your web application wants to authenticate a user against the API, it shoul
 * `1`: `ID` of the Identity Broker profile.
 * `github`: `ProviderConfig.UseProviders.Name` of the Identity Broker profile.
 
-Redirecting the browser to this URL will trigger Identity Broker to redirect to Github where the user is presented with the Github OAuth application sign in page. When the user successfully authenticates with Github they are redirected to the URL defined by the profile `IdentityHandlerConfig.OAuth.RedirectURI`, which the Identity Broker will append with the token data:
+Redirecting the browser to this URL will trigger Identity Broker to redirect to GitHub where the user is presented with the GitHub OAuth application sign in page. When the user successfully authenticates with GitHub they are redirected to the URL defined by the profile `IdentityHandlerConfig.OAuth.RedirectURI`, which the Identity Broker will append with the token data:
 
 `http://my-web-application/#access_token=5b8e119821702e000196c3dbe53e1f88fdd24619b4558e13087e3bd1&expires_in=3600&token_type=bearer`
 
@@ -147,9 +147,9 @@ Click *Users*, then *Actions* dropdown for the your user and select *Edit*.
 
 Note the **Tyk Dashboard API Access Credentials** and **Organisation Id**, we will need them later.
 
-## Set up Github OAuth application
+## Set up GitHub OAuth application
 
-Log into Github.
+Log into GitHub.
 
 Go to your profile *Developer Settings*.
 
