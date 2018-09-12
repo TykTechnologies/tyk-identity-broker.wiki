@@ -1,4 +1,4 @@
-This example shows how to use the Tyk Gateway and Identity Broker to allow users to access an API using their GitHub credentials. This uses an OAuth 2.0 flow, so you could swap out GitHub for other OAuth 2.0 providers.
+This example shows how to use the Tyk [API Gateway](//tyk.io) and Identity Broker to allow users to access an API using their GitHub credentials. This uses an OAuth 2.0 flow, so you could swap out GitHub for other OAuth 2.0 providers.
 
 # Prerequisites
 
