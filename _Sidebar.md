@@ -14,4 +14,3 @@
         - [Logging into the dashboard using a proxy provider](/TykTechnologies/tyk-identity-broker/wiki/Logging-into-the-dashboard-using-a-proxy-provider)
         - [Generating a standard Auth Token using a Proxy Provider](/TykTechnologies/tyk-identity-broker/wiki/Generating-a-standard-Auth-Token-using-a-Proxy-Provider)
 - [The Broker API](/TykTechnologies/tyk-identity-broker/wiki/The-Broker-API)
-TykTechnologies
