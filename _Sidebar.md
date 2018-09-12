@@ -5,6 +5,7 @@
     - [Social](/TykTechnologies/tyk-identity-broker/wiki/Social-Identity-Provider)
         - [Authenticate a user for the portal using Google and a constraint](/TykTechnologies/tyk-identity-broker/wiki/Authenticate-a-user-for-the-dashboard-using-Google-and-a-constraint)
         - [Create an OAuth token (with redirect) for users logging into your webapp or iOS app via Google](/TykTechnologies/tyk-identity-broker/wiki/Create-an-OAuth-token-(with-redirect)-for-users-logging-into-your-web-app-or-iOS-app-via-Google)
+        - [Authenticate a user for API access using Github OAuth](/TykTechnologies/tyk-identity-broker/wiki/Authenticate-a-user-for-API-access-using-Github-OAuth)
     - [LDAP](/TykTechnologies/tyk-identity-broker/wiki/LDAP)
         - [Log into Tyk Dashboard using LDAP](/TykTechnologies/tyk-identity-broker/wiki/Log-into-Tyk-Dashboard-using-LDAP)
         - [Log into Tyk Portal using LDAP](/TykTechnologies/tyk-identity-broker/wiki/Log-into-Tyk-Portal-using-LDAP)
