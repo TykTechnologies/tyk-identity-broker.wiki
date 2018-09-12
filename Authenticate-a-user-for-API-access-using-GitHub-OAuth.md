@@ -64,7 +64,7 @@ This assumes you have a good understanding of the Tyk products already and just 
 * `ProviderConfig.UseProviders.Key`: **Client ID** of the GitHub OAuth application.
 * `ProviderConfig.UseProviders.Secret`: **Client Secret** of the GitHub OAuth application.
 
-Note that you will have to create the GitHub OAuth application before you can fully complete the Identity Broker profile.
+**Note:** You will have to create the GitHub OAuth application before you can fully complete the Identity Broker profile.
 
 ## GitHub OAuth application
 
@@ -79,7 +79,7 @@ The **Client Id** and **Client Secret** are needed in the Identity Broker profil
 
 ## Test the solution
 
-**Note:** Make sure you have restarted the Identity Broker before testing the solution. This will allow it to reload the profile configuration.
+**Note:** Once you have saved your Identity Broker profile, make sure to restart the Identity Broker before testing the solution. This will allow the new profile configuration to be loaded.
 
 When your web application wants to authenticate a user against the API, it should redirect the user to:
 
@@ -99,63 +99,3 @@ Redirecting the browser to this URL will trigger Identity Broker to redirect to 
 * `token_type`: Type of token.
 
 Tyk will also store metadata accumulated during the OAuth flow. This is accessible by inspecting the token directly via the Tyk APIs.
-
-
-# Full Process (TBC...)
-
-## Create an OAuth 2.0 API in the Dashboard
-
-Click *APIs*, then *Add new API*.
-
-* Set **API Name** to `OAuth API`
-* Set **Listen Path** to `/oauth-api/`
-* Set **Authentication Mode** `OAuth 2.0`
-* Set **Allowed Access Types** to `Client Credentials`
-* Set **Allowed Authorize Types** to `Token`
-
-Click *Save*.
-
-Go back into your API definition and note the **API Id**, we will need this later.
-
-## Create a policy for the API
-
-Click *Policies*, then *Add Policy*.
-
-* Set **Policy Name** to `OAuth API Policy`
-* Set **Access Rights** to `OAuth API`
-
-Click *Create*.
-
-Note the **Policy Id** for the `OAuth API Policy`, we will need this later.
-
-## Set up an OAuth client for the API
-
-Click *APIs*, then *Actions* dropdown for the `OAuth API` and select *OAuth Clients*, then *Add New Client*.
-
-* Set **Redirect URI** to the URL for your application e.g. `http://my-web-app.com`
-* Set **Available Policies** to `OAuth API Policy`
-
-Click *Add new client*.
-
-Click *View* for the OAuth Client you just created.
-
-Note the **Client Id** and **Client Secret**, we will need them later.
-
-## Note your Dashboard credentials and Organisation Id.
-
-Click *Users*, then *Actions* dropdown for the your user and select *Edit*.
-
-Note the **Tyk Dashboard API Access Credentials** and **Organisation Id**, we will need them later.
-
-## Set up GitHub OAuth application
-
-Log into GitHub.
-
-Go to your profile *Developer Settings*.
-
-Click *New OAuth App*.
-
-* Set **Authorization callback URL** to the URL from which your identity broker callback URL e.g. `http://ddbef94f.ngrok.io/auth/1/github/callback`.
-
-## Set up Identity Broker profile
-
