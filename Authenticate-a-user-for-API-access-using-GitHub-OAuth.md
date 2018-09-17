@@ -44,7 +44,7 @@ The Identity Provider's `profile.json` file configures how it will process authe
             "UseProviders": [{
                 "Key": "<GITHUB_APPLICATION_CLIENT_ID>",
                 "Name": "github",
-                "Secret": "<GITHUB_APPLICATOIN_CLIENT_SECRET>"
+                "Secret": "<GITHUB_APPLICATION_CLIENT_SECRET>"
             }]
         },
         "ProviderName": "SocialProvider",
