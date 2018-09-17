@@ -18,7 +18,7 @@ This assumes you have a good understanding of the Tyk products already and just 
 
 ## Identity Broker profile
 
-The Identity Provider's `profile.json` file configures how it will process authentication requests.
+The Identity Provider's `profile.json` file configures how it will process authentication requests. Add this profile to it:
 
     {
         "ActionType": "GenerateOAuthTokenForClient",
