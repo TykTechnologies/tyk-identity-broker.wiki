@@ -66,7 +66,7 @@ The Identity Provider's `profile.json` file configures how it will process authe
 * `ProviderConfig.UseProviders.Key`: **Client ID** of the GitHub OAuth application.
 * `ProviderConfig.UseProviders.Secret`: **Client Secret** of the GitHub OAuth application.
 
-**Note:** You will have to create the GitHub OAuth application before you can fully complete the Identity Broker profile.
+**Note:** You will have to create the GitHub OAuth application before you can fully complete the Identity Broker profile. You will also need to have created an API, Policy and OAuth Client in the Dashboard.
 
 ## GitHub OAuth application
 
