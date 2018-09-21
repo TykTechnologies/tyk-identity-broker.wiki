@@ -101,3 +101,7 @@ Redirecting the browser to this URL will trigger Identity Broker to redirect to 
 * `token_type`: Type of token.
 
 Tyk will also store metadata accumulated during the OAuth flow. This is accessible by inspecting the token directly via the Tyk APIs.
+
+# Video
+
+Watch the accompanying [using Tyk Identitiy Broker and OAuth 2.0 with GitHub to generate API tokens](https://youtu.be/gqUaDM4aJTw) video.
