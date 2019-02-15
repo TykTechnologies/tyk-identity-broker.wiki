@@ -93,9 +93,9 @@ This request be trigger the Identity Broker to connect to the LDAP server and ve
 
 If the request is successful, an API key will be generated and it will be returned in the response:
 
-{
-    "key_id": "5c652b6b73beb10001154739f8185d5f9be148e9a2173c24acbc6c71"
-}
+    {
+        "key_id": "5c652b6b73beb10001154739f8185d5f9be148e9a2173c24acbc6c71"
+    }
 
 If the request is not successful, the Identity Broker will redirect the request to the URL provided in the profile's `ProviderConfig.FailureRedirect`.
 
