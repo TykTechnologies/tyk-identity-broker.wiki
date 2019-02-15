@@ -10,6 +10,7 @@
         - [Log into Tyk Dashboard using LDAP](/TykTechnologies/tyk-identity-broker/wiki/Log-into-Tyk-Dashboard-using-LDAP)
         - [Log into Tyk Portal using LDAP](/TykTechnologies/tyk-identity-broker/wiki/Log-into-Tyk-Portal-using-LDAP)
         - [Generate an OAuth Token using an LDAP login form](/TykTechnologies/tyk-identity-broker/wiki/Generate-an-OAuth-Token-using-an-LDAP-login-form)
+        - [Generate an API token using LDAP](https://github.com/TykTechnologies/tyk-identity-broker/wiki/Generate-an-API-token-using-LDAP)
     - [Proxy Identity Provider](/TykTechnologies/tyk-identity-broker/wiki/Proxy-Identity-Provider)
         - [Logging into the dashboard using a proxy provider](/TykTechnologies/tyk-identity-broker/wiki/Logging-into-the-dashboard-using-a-proxy-provider)
         - [Generating a standard Auth Token using a Proxy Provider](/TykTechnologies/tyk-identity-broker/wiki/Generating-a-standard-Auth-Token-using-a-Proxy-Provider)
