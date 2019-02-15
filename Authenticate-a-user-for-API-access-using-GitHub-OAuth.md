@@ -6,8 +6,8 @@ Watch the accompanying [using Tyk Identitiy Broker and OAuth 2.0 with GitHub to 
 
 For this example we are using:
 
-* Gateway 1.6.1
-* Dashboard 2.6.1
+* Gateway 2.6.1
+* Dashboard 1.6.1
 * Identity Broker 0.3 
 
 # Application configuration
