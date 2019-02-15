@@ -83,7 +83,7 @@ To generate an API token using LDAP, call the Identity Broker API e.g.
         -d 'username=admin&password=1234567890'
 
 * `POST`: We need to `POST` the user credentials.
-* `http://localhost:3010/auth/ldap/user`: URL for the Identity Broker. In this example I am running a local Docker container so can use `localhost`. Remember to specify the port number if not using port 80. The path contains three elements:
+* `http://localhost:3010/auth/ldap/user`: URL for the Identity Broker. In this example I am running a local Docker container so can use `localhost:3010`. The path contains three elements:
   * `auth`: Endpoint for Identity Broker authentication API calls.
   * `ldap`: `ID` of the Identity Broker profile.
   * `user`: This element isn't actually user by the LDAP provider, but we still need to provide some value.
