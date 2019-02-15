@@ -19,7 +19,7 @@ This assumes you have a good understanding of the Tyk products already and just 
 
 ## Identity Broker profile
 
-The Identity Provider's `profile.json` file configures how it will process authentication requests. Add this profile to it:
+The Identity Provider's `profile.json` file configures how it will process authentication requests. Add this profile to it, but update the values based on your Tyk and LDAP installations:
 
     {
         "ActionType": "GenerateTemporaryAuthToken",
