@@ -78,7 +78,7 @@ This exposes the container on port `389` on the hostname `openldap` and joins th
 
 To generate an API token using LDAP, call the Identity Broker API e.g.
 
-    curl -X POST \
+    curl POST \
         http://localhost:3010/auth/ldap/user \
         -d 'username=admin&password=1234567890'
 
