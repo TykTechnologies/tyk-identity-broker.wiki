@@ -44,7 +44,7 @@ The Identity Provider's `profile.json` file configures how it will process authe
         "Type": "redirect"
     }
 
-* `ActionType`: Instructs the Identity Broker on what action to perform if the user authenication is successful. In this case we use `GenerateTemporaryAuthToken` as we want to generate an API token.
+* `ActionType`: Instructs the Identity Broker on what action to perform if the user authentication is successful. In this case we use `GenerateTemporaryAuthToken` as we want to generate an API token.
 * `ID`: Profile Id which will be used when accessing the Identity Broker endpoint. Must be unique in `profiles.json`.
 * `IdentityHandlerConfig.DashboardCredential`: **Tyk Dashboard API Access Credentials** of the Dashboard user. Must be in the same Organisation as the API referenced by `IdentityHandlerConfig.OAuth.BaseAPIID`.
 * `IdentityHandlerConfig.TokenAuth.BaseAPIID`: **Id** of the API.
@@ -70,7 +70,7 @@ I added the container to my host as so:
         -e PASSWORD=1234567890 \
         mwaeckerlin/openldap
 
-This exposes the container on port `389` on the hostname `openldap` and joins the container to the same network as the other Tyk components. It also creates a basic admin user with the password `1234567890`.
+This exposes the container on port `389` on the hostname `openldap` and joins the container to the `tyk_network` network so that it can connect to the other Tyk components. It also creates a basic admin user with the password `1234567890`.
 
 ## Test the solution
 
