@@ -15,4 +15,7 @@
         - [Logging into the dashboard using a proxy provider](/TykTechnologies/tyk-identity-broker/wiki/Logging-into-the-dashboard-using-a-proxy-provider)
         - [Generating a standard Auth Token using a Proxy Provider](/TykTechnologies/tyk-identity-broker/wiki/Generating-a-standard-Auth-Token-using-a-Proxy-Provider)
     - [SAML](/TykTechnologies/tyk-identity-broker/wiki/SAML)
+        - [Logging into the dashboard using SAML](/TykTechnologies/tyk-identity-broker/wiki/dashboard-sso-with-saml)
+        - [Logging into Tyk Portal using SAML] (/TykTechnologies/tyk-identity-broker/wiki/dev-portal-sso-with-saml)
+        - [Generating a Standard Auth Token using SAML](/TykTechnologies/tyk-identity-broker/wiki/generate-auth-token-with-saml)
 - [The Broker API](/TykTechnologies/tyk-identity-broker/wiki/The-Broker-API)
