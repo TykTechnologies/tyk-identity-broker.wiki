@@ -1,6 +1,6 @@
 In order to provide SSO Access to dashboard using SAML, the minimum configuration that a profile must contain is the next:
 
-`
+``
 {
     "ID": "saml-sso-dash-login",
     "OrgID": {ORG-ID},
@@ -19,4 +19,4 @@ In order to provide SSO Access to dashboard using SAML, the minimum configuratio
     },
     "ReturnURL" : "http://tyk-dashboard:3000/tap"
 }
-`
+``
