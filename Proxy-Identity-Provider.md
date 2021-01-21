@@ -13,3 +13,9 @@ These can be used in conjunction as gates, e.g. a response must be 200 OK and ma
 #### JSON Data and User names
 
 The Proxy provider can do some clever things, such as extract JSON data from the response and decode it, as well as pull username data from the Basic Auth header (for example, if your identity provider supports dynamic basic auth).
+
+## Examples
+We've outlined a series of example configurations below for use with the proxy handler:
+
+- [Logging into the dashboard using a proxy provider](/TykTechnologies/tyk-identity-broker/wiki/Logging-into-the-dashboard-using-a-proxy-provider)
+- [Generating a standard Auth Token using a Proxy Provider](/TykTechnologies/tyk-identity-broker/wiki/Generating-a-standard-Auth-Token-using-a-Proxy-Provider)
