@@ -27,6 +27,6 @@ Similarly to the above, if we have our callback URL and client IDs set up with G
 }
 ```
 
-It is worth noting in the above configuration that the return URL's have changed for failure and return states.
+It is worth noting in the above configuration that the return URL's have changed for failure and return states. Also, there's one configuration option named `SSOOnlyForRegisteredUsers` that basically allows you to restrict SSO access only for existent users in dashboard.
 
 The login to the portal, much like the login to the dashboard, makes use of a one-time nonce to log the user in to the session. The nonce is only accessible for a few seconds. It is recommended that in production use, all of these transactions happen over secure SSL connections to avoid MITM snooping.
