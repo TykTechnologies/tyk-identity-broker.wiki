@@ -7,3 +7,4 @@ We've outlined a series of example configurations below for use with the LDAP ha
  - [Log into Tyk Portal using LDAP](/TykTechnologies/tyk-identity-broker/wiki/Log-into-Tyk-Portal-using-LDAP)
  - [Generate an OAuth Token using an LDAP login form](/TykTechnologies/tyk-identity-broker/wiki/Generate-an-OAuth-Token-using-an-LDAP-login-form)
  - [Generate an API token using LDAP](https://github.com/TykTechnologies/tyk-identity-broker/wiki/Generate-an-API-token-using-LDAP)
+ - [Two phase LDAP authentication](https://github.com/TykTechnologies/tyk-identity-broker/wiki/Two-phase-LDAP-authentication)
