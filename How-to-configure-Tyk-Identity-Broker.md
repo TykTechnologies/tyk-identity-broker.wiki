@@ -143,7 +143,6 @@ The file is JSON object which is essentially a list of objects:
 		"Domain": "tyk.io",
 		"Group": ""
 	},
-        "SSOOnlyForRegisteredUsers": true,
 	"ProviderName": "SocialProvider",
 	"ReturnURL": "http://tyk-dashboard.domain.com:3000/tap",
 	"Type": "redirect"
@@ -180,6 +179,6 @@ The file is JSON object which is essentially a list of objects:
 }]
 ```
 
-Each item in a policy list dictates how that component will behave with the underlying services it is trying to talk to. IN the above two examples, we have a social provider, that will allow Dashboard access to Google plus users that are part of the "tyk.io" domain. In the second example, we are generating an OAuth token for users that are validated via an LDAP server.
+Each item in a policy list dictates how that component will behave with the underlying services it is trying to talk to. In the above two examples, we have a social provider, that will allow Dashboard access to Google plus users that are part of the "tyk.io" domain, in the case that you don't want a restriction based on the domain but only allow SSO access for existent dashboard users then you can set `"SSOOnlyForRegisteredUsers": true` . In the second example, we are generating an OAuth token for users that are validated via an LDAP server.
 
 In the following sections we outline multiple configurations you can use for Identity Provision and Handling
