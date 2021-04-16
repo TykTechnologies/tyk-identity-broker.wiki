@@ -143,6 +143,7 @@ The file is JSON object which is essentially a list of objects:
 		"Domain": "tyk.io",
 		"Group": ""
 	},
+        "SSOOnlyForRegisteredUsers": true,
 	"ProviderName": "SocialProvider",
 	"ReturnURL": "http://tyk-dashboard.domain.com:3000/tap",
 	"Type": "redirect"
