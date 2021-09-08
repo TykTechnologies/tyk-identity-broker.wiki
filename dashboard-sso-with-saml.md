@@ -1,7 +1,7 @@
 In order to provide SSO Access to dashboard using SAML, the minimum configuration that a profile must contain is the next:
 
 ```json
-{
+[{
     "ID": "saml-sso-dash-login",
     "OrgID": {ORG-ID},
     "ActionType": "GenerateOrLoginUserProfile",
@@ -18,5 +18,5 @@ In order to provide SSO Access to dashboard using SAML, the minimum configuratio
         "DashboardCredential" : "{DASH-CREDENTIAL}"
     },
     "ReturnURL" : "http://tyk-dashboard:3000/tap"
-}
+}]
 ```
