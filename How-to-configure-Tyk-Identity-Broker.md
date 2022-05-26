@@ -175,10 +175,13 @@ The file is JSON object which is essentially a list of objects:
 	},
 	"ProviderName": "ADProvider",
 	"ReturnURL": "",
+        "UserGroupSeparator": ","
 	"Type": "passthrough"
 }]
 ```
 
 Each item in a policy list dictates how that component will behave with the underlying services it is trying to talk to. In the above two examples, we have a social provider, that will allow Dashboard access to Google plus users that are part of the "tyk.io" domain, in the case that you don't want a restriction based on the domain but only allow SSO access for existent dashboard users then you can set `"SSOOnlyForRegisteredUsers": true` . In the second example, we are generating an OAuth token for users that are validated via an LDAP server.
+
+In other hand the `UserGroupSeparator` config allows the users to set a character in which the user-groups claims will be splitted in. Some IDPs returns a list of groups and the way how they need to get splitted changes from IDP to IDP, some of them use a blank space but some others (as azure) send it separated by comma, hence was added a new config option to the profiles to establish which character do you want to use to separate the claim, it will default to blank space, but you can set any character.
 
 In the following sections we outline multiple configurations you can use for Identity Provision and Handling
