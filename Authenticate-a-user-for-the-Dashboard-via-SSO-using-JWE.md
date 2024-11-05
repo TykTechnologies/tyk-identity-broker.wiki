@@ -12,7 +12,7 @@ Since TIB 1.6.0, JWE is compatible with OIDC. To get started, simply enable it a
     "FailureRedirect": "{DASHBOARD-HOST}/?fail=true",
     "JWE": {
       "Enabled": true,
-      "Private_key_location": "{private/key/path/or/cert-id.pem}",
+      "PrivateKeyLocation": "{private/key/path/or/cert-id.pem}",
     },
     "UseProviders": [
       {
